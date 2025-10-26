@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch Web Application</title>
+  <style>
+    body {
+      background-color: #1e1e2f;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #00ffff;
+      letter-spacing: 2px;
+    }
+
+    .stopwatch {
+      background: #2d2d3a;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+      text-align: center;
+    }
+
+    #time {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .buttons button {
+      background-color: #00bcd4;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buttons button:hover {
+      background-color: #0097a7;
+    }
+
+    #laps {
+      margin-top: 20px;
+      text-align: left;
+      width: 100%;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 18px;
+    }
+
+    .lap {
+      background-color: #38384e;
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Stopwatch Web Application</h1>
+  <div class="stopwatch">
+    <div id="time">00:00:00</div>
+    <div class="buttons">
+      <button onclick="start()">Start</button>
+      <button onclick="pause()">Pause</button>
+      <button onclick="reset()">Reset</button>
+      <button onclick="lap()">Lap</button>
+    </div>
+    <div id="laps"></div>
+  </div>
+
+  <script>
+    let [seconds, minutes, hours] = [0, 0, 0];
+    let timerRef = document.getElementById('time');
+    let int = null;
+
+    function updateDisplay() {
+      let h = hours < 10 ? "0" + hours : hours;
+      let m = minutes < 10 ? "0" + minutes : minutes;
+      let s = seconds < 10 ? "0" + seconds : seconds;
+      timerRef.innerHTML = `${h}:${m}:${s}`;
+    }
+
+    function start() {
+      if (int !== null) return;
+      int = setInterval(() => {
+        seconds++;
+        if (seconds === 60) {
+          seconds = 0;
+          minutes++;
+          if (minutes === 60) {
+            minutes = 0;
+            hours++;
+          }
+        }
+        updateDisplay();
+      }, 1000);
+    }
+
+    function pause() {
+      clearInterval(int);
+      int = null;
+    }
+
+    function reset() {
+      clearInterval(int);
+      int = null;
+      [seconds, minutes, hours] = [0, 0, 0];
+      updateDisplay();
+      document.getElementById('laps').innerHTML = "";
+    }
+
+    function lap() {
+      let laps = document.getElementById('laps');
+      let lapTime = document.createElement('div');
+      lapTime.className = 'lap';
+      lapTime.innerText = timerRef.innerHTML;
+      laps.appendChild(lapTime);
+    }
+  </script>
+
+</body>
+</html>
